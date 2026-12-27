@@ -10,9 +10,9 @@ services:
       - key: PYTHON_VERSION
         value: 3.12.8
       - key: TWIGGY_ALLOWED_HOSTS
-        value: twiggy-genie-api.onrender.com
+        value: twiggy-genie-api-8yb3.onrender.com
       - key: TWIGGY_CORS_ORIGINS
-        value: https://twiggy-genie-web.onrender.com
+        value: https://twiggy-genie-web-wh2f.onrender.com
 
   - type: web
     name: twiggy-genie-web
@@ -21,4 +21,4 @@ services:
     staticPublishPath: frontend/dist
     envVars:
       - key: VITE_API_URL
-        value: https://twiggy-genie-api.onrender.com
+        value: https://twiggy-genie-api-8yb3.onrender.com
