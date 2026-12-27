@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: twiggy-genie-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m backend.app.seed && uvicorn backend.app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: TWIGGY_ALLOWED_HOSTS
+        value: twiggy-genie-api.onrender.com
+      - key: TWIGGY_CORS_ORIGINS
+        value: https://twiggy-genie-web.onrender.com
+
+  - type: web
+    name: twiggy-genie-web
+    runtime: static
+    plan: free
+    buildCommand: cd frontend && npm ci && npm run build
+    staticPublishPath: frontend/dist
+    envVars:
+      - key: VITE_API_URL
+        value: https://twiggy-genie-api.onrender.com
